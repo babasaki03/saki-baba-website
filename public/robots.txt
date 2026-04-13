@@ -1,0 +1,9 @@
+# *
+User-agent: *
+Allow: /
+
+# Host
+Host: https://saki-baba-website.vercel.app
+
+# Sitemaps
+Sitemap: https://saki-baba-website.vercel.app/sitemap.xml

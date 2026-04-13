@@ -1,48 +1,50 @@
 import Link from "next/link";
 
-/* サイトマップリンク */
 const siteLinks = [
-  { href: "/about", label: "会社概要" },
-  { href: "/services", label: "サービス" },
-  { href: "/contact", label: "お問い合わせ" },
+  { href: "/about", label: "About" },
+  { href: "/services", label: "Services" },
+  { href: "/works", label: "Works" },
+  { href: "/diagnose", label: "Diagnose" },
+  { href: "/contact", label: "Contact" },
 ];
 
-/* サービスリンク */
 const serviceLinks = [
-  { href: "/services#ai-system", label: "AIシステム開発" },
-  { href: "/services#claude-code", label: "Claude Code講座" },
-  { href: "/services#web-consulting", label: "Webシステム構築相談" },
-  { href: "/services#web-creation", label: "Webサイト作成" },
-  { href: "/services#ec-site", label: "ECサイト運営" },
-  { href: "/services#branding", label: "ブランディング" },
+  { href: "/services#ai-system", label: "AI System Development" },
+  { href: "/services#claude-code", label: "Claude Code Course" },
+  { href: "/services#web-consulting", label: "Web Consulting" },
+  { href: "/services#web-creation", label: "Website Creation" },
+  { href: "/services#ec-site", label: "EC Site Management" },
+  { href: "/services#branding", label: "Branding" },
 ];
 
 export default function Footer() {
   return (
     <footer className="bg-footer-bg text-footer-text">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
-          {/* 会社情報 */}
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-20">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-16">
+          {/* ブランド情報 */}
           <div>
-            <h3 className="text-white text-lg font-bold mb-4">Saki Baba</h3>
-            <p className="text-sm leading-relaxed">
-              AI & IT Strategist / Freelance
+            <h3 className="text-white text-lg tracking-[0.2em] font-normal mb-6">
+              SAKI BABA
+            </h3>
+            <p className="text-sm leading-relaxed font-normal">
+              AI & IT Strategist
               <br />
-              AIとITの力で、ビジネスの可能性を広げます。
+              Freelance
             </p>
           </div>
 
           {/* サイトマップ */}
           <div>
-            <h4 className="text-white text-sm font-semibold mb-4 uppercase tracking-wider">
-              サイトマップ
+            <h4 className="text-white text-xs tracking-[0.2em] mb-6 uppercase">
+              Navigation
             </h4>
-            <ul className="space-y-2">
+            <ul className="space-y-3">
               {siteLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm hover:text-white transition-colors"
+                    className="text-sm font-normal hover:text-white transition-colors duration-300"
                   >
                     {link.label}
                   </Link>
@@ -53,15 +55,15 @@ export default function Footer() {
 
           {/* サービス */}
           <div>
-            <h4 className="text-white text-sm font-semibold mb-4 uppercase tracking-wider">
-              サービス
+            <h4 className="text-white text-xs tracking-[0.2em] mb-6 uppercase">
+              Services
             </h4>
-            <ul className="space-y-2">
+            <ul className="space-y-3">
               {serviceLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm hover:text-white transition-colors"
+                    className="text-sm font-normal hover:text-white transition-colors duration-300"
                   >
                     {link.label}
                   </Link>
@@ -71,9 +73,14 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* コピーライト */}
-        <div className="border-t border-white/10 mt-12 pt-8 text-center text-xs">
-          <p>&copy; {new Date().getFullYear()} Saki Baba. All rights reserved.</p>
+        {/* 区切り線とコピーライト */}
+        <div className="border-t border-white/10 mt-16 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+          <p className="text-xs font-normal tracking-wider">
+            &copy; {new Date().getFullYear()} Saki Baba. All rights reserved.
+          </p>
+          <p className="text-xs font-normal tracking-wider">
+            AI & IT Strategist / Freelance
+          </p>
         </div>
       </div>
     </footer>

@@ -1,27 +1,30 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Noto_Sans_JP } from "next/font/google";
+import { Inter_Tight, Noto_Sans_JP } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
-/* フォント設定: Inter（英語）+ Noto Sans JP（日本語） */
-const inter = Inter({
+/* フォント設定 */
+/* 英字フォント: Inter Tight（詰まった太字ゴシック） */
+const interTight = Inter_Tight({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-inter-tight",
+  weight: ["400", "500", "700", "900"],
   display: "swap",
 });
 
 const notoSansJP = Noto_Sans_JP({
   subsets: ["latin"],
   variable: "--font-noto-sans-jp",
+  weight: ["400", "500", "700", "900"],
   display: "swap",
 });
 
-/* サイト全体のベースURL */
+
 const siteUrl =
   process.env.SITE_URL || "https://saki-baba-website.vercel.app";
 
-/* SEO: メタデータの一括設定 */
+/* SEO: メタデータ */
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
@@ -43,7 +46,6 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "馬場早希", url: siteUrl }],
   creator: "馬場早希",
-  /* OGP: SNSシェア時の表示設定 */
   openGraph: {
     type: "website",
     locale: "ja_JP",
@@ -61,7 +63,6 @@ export const metadata: Metadata = {
       },
     ],
   },
-  /* Twitter Card設定 */
   twitter: {
     card: "summary_large_image",
     title: "馬場早希 | AI & IT Strategist",
@@ -69,7 +70,6 @@ export const metadata: Metadata = {
       "AIシステム開発・Claude Code講座・Webシステム構築・サイト制作・ECサイト運営・ブランディング。",
     images: ["/og-image.png"],
   },
-  /* その他SEO設定 */
   robots: {
     index: true,
     follow: true,
@@ -86,14 +86,13 @@ export const metadata: Metadata = {
   },
 };
 
-/* ビューポート設定 */
 export const viewport: Viewport = {
-  themeColor: "#8b5cf6",
+  themeColor: "#8FB8A1",
   width: "device-width",
   initialScale: 1,
 };
 
-/* JSON-LD構造化データ: 検索エンジンがサイト内容を理解しやすくする */
+/* JSON-LD構造化データ */
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
@@ -124,10 +123,9 @@ export default function RootLayout({
   return (
     <html
       lang="ja"
-      className={`${inter.variable} ${notoSansJP.variable} antialiased`}
+      className={`${interTight.variable} ${notoSansJP.variable} antialiased`}
     >
       <head>
-        {/* 構造化データ（JSON-LD）: Googleリッチリザルト対応 */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -135,7 +133,6 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen flex flex-col font-sans">
         <Header />
-        {/* メインコンテンツ */}
         <main className="flex-1">{children}</main>
         <Footer />
       </body>

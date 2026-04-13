@@ -1,22 +1,21 @@
 @import "tailwindcss";
-
-/* カスタムカラーとフォントの定義 */
+/* カスタムカラー・フォント（セージグリーン濃い目 × ゴシック太字） */
 @theme inline {
-  --color-background: #ffffff;
-  --color-foreground: #171717;
-  --color-primary: #8b5cf6;
-  --color-primary-dark: #7c3aed;
-  --color-secondary: #3b82f6;
-  --color-accent: #06b6d4;
-  --color-muted: #f5f5f5;
-  --color-muted-foreground: #737373;
-  --color-border: #e5e5e5;
-  --color-footer-bg: #0a0a0a;
-  --color-footer-text: #a3a3a3;
-  --font-sans: "Inter", "Noto Sans JP", sans-serif;
+  --color-background: #FAFAF8;
+  --color-foreground: #1A1A1A;
+  --color-primary: #89AF97;
+  --color-primary-dark: #4A7A5E;
+  --color-primary-light: #A8C9B5;
+  --color-secondary: #5A5A5A;
+  --color-muted: #89AF97;
+  --color-muted-light: #E8F0EB;
+  --color-muted-foreground: #5A5A5A;
+  --color-border: #7A9F88;
+  --color-footer-bg: #0F0F0F;
+  --color-footer-text: #999999;
+  --font-sans: "Inter Tight", "Noto Sans JP", sans-serif;
 }
 
-/* スムーズスクロール */
 html {
   scroll-behavior: smooth;
 }
@@ -27,14 +26,39 @@ body {
   font-family: var(--font-sans);
 }
 
-/* グラデーションユーティリティ */
+/* セージグリーンのグラデーション（濃い目） */
 .gradient-primary {
-  background: linear-gradient(135deg, #8b5cf6 0%, #3b82f6 100%);
+  background: linear-gradient(135deg, #89AF97 0%, #4A7A5E 100%);
 }
 
 .gradient-text {
-  background: linear-gradient(135deg, #8b5cf6 0%, #3b82f6 100%);
+  background: linear-gradient(135deg, #4A7A5E 0%, #89AF97 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+}
+
+/* セージグリーン背景セクション */
+.bg-sage {
+  background-color: #89AF97;
+}
+
+.bg-sage-light {
+  background-color: #A8C9B5;
+}
+
+.bg-sage-pale {
+  background-color: #E8F0EB;
+}
+
+/* 見出し用: onozu.jp風の詰めた太字スタイル */
+h1, h2, h3 {
+  letter-spacing: -0.02em;
+}
+
+/* 区切り線 */
+.section-divider {
+  width: 60px;
+  height: 1px;
+  background: #4A7A5E;
 }

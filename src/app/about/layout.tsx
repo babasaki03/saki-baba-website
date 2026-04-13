@@ -4,11 +4,11 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "会社概要",
   description:
-    "馬場早希のプロフィール・事業概要。AI & IT Strategistとして、AIシステム開発からブランディングまで幅広く支援。",
+    "馬場早希のプロフィール。愛媛県今治市島嶼部を拠点に、Eコマース・ブランディング・フェムテックの経験を活かし、AI・Webシステム開発で中小企業を支援。",
   openGraph: {
     title: "会社概要 | 馬場早希 - AI & IT Strategist",
     description:
-      "馬場早希のプロフィール・事業概要。AI & IT Strategistとして活動中。",
+      "10年の事業経験を武器に、現場が本当に必要とするシステムを設計する。",
   },
 };
 

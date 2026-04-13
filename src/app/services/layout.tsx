@@ -1,14 +1,12 @@
 import type { Metadata } from "next";
 
-/* サービスページのSEOメタデータ */
 export const metadata: Metadata = {
   title: "サービス",
   description:
-    "AIシステム開発・Claude Code講座・Webシステム構築相談・Webサイト作成・ECサイト運営・ブランディング。6つの事業領域でビジネスを支援。",
+    "課題の発見から設計・開発・運用まで、ワンストップで対応。Discover → Design → Build → Operateの4ステップで、事業に必要なWebシステムを構築します。",
   openGraph: {
     title: "サービス | 馬場早希 - AI & IT Strategist",
-    description:
-      "6つの事業領域でビジネスの成長をトータルサポート。",
+    description: "Find . design . build . 課題の発見から運用まで、ワンストップで。",
   },
 };
 
